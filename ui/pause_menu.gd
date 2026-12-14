@@ -17,7 +17,6 @@ func _ready() -> void:
 	options_button.pressed.connect(_on_options_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
-	quit_button.visible = not OS.has_feature("web")  # A web page can't close itself
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not has_escaped:
@@ -52,4 +51,4 @@ func _on_main_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://ui/title_screen.tscn")
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	Quit.game(get_tree())

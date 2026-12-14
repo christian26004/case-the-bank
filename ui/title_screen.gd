@@ -65,7 +65,6 @@ func _ready() -> void:
 	tutorial_button.pressed.connect(_on_tutorial_pressed)
 	options_button.pressed.connect(func() -> void: OptionsMenu.go_to(get_tree(), scene_file_path))
 	quit_button.pressed.connect(_on_quit_pressed)
-	quit_button.visible = not OS.has_feature("web")  # A web page can't close itself
 	money_bag.pressed.connect(_on_money_bag_pressed)
 	resized.connect(_place_ground)
 	_place_ground()
@@ -111,4 +110,4 @@ func _on_tutorial_pressed() -> void:
 	get_tree().change_scene_to_file("res://levels/tutorial.tscn")
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	Quit.game(get_tree())

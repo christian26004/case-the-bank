@@ -12,7 +12,11 @@ config_version=5
 
 config/name="Case the Bank"
 run/main_scene="uid://c3ta2cymn2gt3"
-config/features=PackedStringArray("4.8", "Forward Plus")
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/image="res://assets/ui/splash/jet_yehs_icon.png"
+boot_splash/fullsize=false
+boot_splash/use_filter=true
+boot_splash/bg_color=Color(0.129412, 0.129412, 0.129412, 1)
 
 [autoload]
 
