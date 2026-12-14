@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://doib2k116norv"]
+
+[ext_resource type="Script" uid="uid://btw7qwves2a7i" path="res://objects/weapons/bullet.gd" id="1_7ghv3"]
+[ext_resource type="Texture2D" uid="uid://bc7axihy3i32r" path="res://assets/weapons/bullet.png" id="2_zchfb"]
+
+[node name="Bullet" type="Node2D" unique_id=1140564799]
+z_index = 2
+script = ExtResource("1_7ghv3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=75058638]
+texture = ExtResource("2_zchfb")

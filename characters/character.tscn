@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://datoeab3jw5vh"]
+
+[ext_resource type="Script" uid="uid://cdvvavqqwq022" path="res://characters/character.gd" id="1_vwfxw"]
+[ext_resource type="Texture2D" uid="uid://c6eqlrnko5u88" path="res://assets/characters/shirts/plain/front.png" id="2_cay93"]
+[ext_resource type="Texture2D" uid="uid://con2ndqgp54ky" path="res://assets/characters/head/front.png" id="3_obtfb"]
+[ext_resource type="Texture2D" uid="uid://db6thfplveyub" path="res://assets/characters/hand.png" id="4_wqvgi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_50b23"]
+radius = 5.0
+height = 28.0
+
+[node name="Character" type="CharacterBody2D" unique_id=1131802609]
+z_index = 1
+collision_mask = 3
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_vwfxw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1717411169]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_50b23")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1884584722]
+texture = ExtResource("2_cay93")
+
+[node name="Jacket" type="Sprite2D" parent="Body" unique_id=260616003]
+
+[node name="LeftHand" type="Sprite2D" parent="." unique_id=532190817]
+visible = false
+position = Vector2(-6, 0)
+texture = ExtResource("4_wqvgi")
+
+[node name="RightHand" type="Sprite2D" parent="." unique_id=1754164709]
+visible = false
+position = Vector2(7, 0)
+texture = ExtResource("4_wqvgi")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=1121738499]
+position = Vector2(0, 2)
+texture = ExtResource("3_obtfb")
+
+[node name="Hair" type="Sprite2D" parent="Head" unique_id=1395517493]

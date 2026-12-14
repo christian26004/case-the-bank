@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ddyrf7no1uedo"]
+
+[ext_resource type="Script" uid="uid://dfyreiol032f0" path="res://ui/objective_arrow.gd" id="1_iz6ty"]
+[ext_resource type="Texture2D" uid="uid://bbhbn475d48r" path="res://assets/ui/objective_arrow.png" id="2_ycid4"]
+
+[node name="ObjectiveArrow" type="Sprite2D" unique_id=748182485]
+z_index = 6
+texture = ExtResource("2_ycid4")
+script = ExtResource("1_iz6ty")

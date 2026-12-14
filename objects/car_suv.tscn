@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bm4eviwpu2lur"]
+
+[ext_resource type="Texture2D" uid="uid://c1gqagjhy1gsd" path="res://assets/vehicles/suv.png" id="1_1g0ys"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xghee"]
+size = Vector2(40, 100)
+
+[node name="CarSuv" type="StaticBody2D" unique_id=1984176561]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1083698106]
+texture = ExtResource("1_1g0ys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=256153953]
+shape = SubResource("RectangleShape2D_xghee")

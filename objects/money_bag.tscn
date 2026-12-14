@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bui6y6jr6l2ul"]
+
+[ext_resource type="Script" uid="uid://dso8jl56crov0" path="res://objects/money_bag.gd" id="1_bqnaj"]
+[ext_resource type="Texture2D" uid="uid://cqhc80ydfb0io" path="res://assets/items/money_bag.png" id="2_1ruy8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tv9m1"]
+
+[node name="MoneyBag" type="Area2D" unique_id=725666221]
+script = ExtResource("1_bqnaj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=636501062]
+texture = ExtResource("2_1ruy8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831770810]
+shape = SubResource("CircleShape2D_tv9m1")

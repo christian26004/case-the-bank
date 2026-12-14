@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cmti37qmouocq"]
+
+[ext_resource type="PackedScene" uid="uid://datoeab3jw5vh" path="res://characters/character.tscn" id="1_m1yqm"]
+[ext_resource type="Script" uid="uid://dtydo81vkses7" path="res://characters/staff.gd" id="2_rxxnr"]
+[ext_resource type="PackedScene" uid="uid://vx7oy0li131q" path="res://objects/vault_key.tscn" id="3_akkxe"]
+
+[node name="Manager" unique_id=2002639619 instance=ExtResource("1_m1yqm")]
+script = ExtResource("2_rxxnr")
+drop_scene = ExtResource("3_akkxe")
+uniform_jacket = "Manager"
+uniform_color = "Black"
+uniform_hat = ""
+uniform_hat_color = ""
+cash_drop = 500
+
+[node name="Body" parent="." index="1" unique_id=1884584722]
+self_modulate = Color(0.3, 0.3, 0.33, 1)

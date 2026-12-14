@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bqk6falhudhso"]
+
+[ext_resource type="Script" uid="uid://t0bnorkru5m6" path="res://objects/generator.gd" id="1_mmb8d"]
+[ext_resource type="Texture2D" uid="uid://bm5ukgxmjxcsw" path="res://assets/props/generator.png" id="2_2t0wz"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxtus"]
+size = Vector2(30, 30)
+
+[node name="Generator" type="StaticBody2D" unique_id=2044687505]
+script = ExtResource("1_mmb8d")
+
+[node name="Generator" type="Sprite2D" parent="." unique_id=2058903755]
+texture = ExtResource("2_2t0wz")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1014024075]
+shape = SubResource("RectangleShape2D_cxtus")

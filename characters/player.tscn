@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cdln215la1k86"]
+
+[ext_resource type="PackedScene" uid="uid://datoeab3jw5vh" path="res://characters/character.tscn" id="1_0nmbu"]
+[ext_resource type="Script" uid="uid://dvcx4ntiwnw3j" path="res://characters/player.gd" id="2_pkh74"]
+[ext_resource type="PackedScene" uid="uid://be6d7pkyy7psn" path="res://ui/pause_menu.tscn" id="3_zwvu6"]
+[ext_resource type="PackedScene" uid="uid://dba7bofay7vsy" path="res://ui/money_hud.tscn" id="4_7tn7c"]
+[ext_resource type="PackedScene" uid="uid://ddyrf7no1uedo" path="res://ui/objective_arrow.tscn" id="5_5sm8l"]
+[ext_resource type="PackedScene" uid="uid://drcd8c4hobbod" path="res://ui/inventory_hud.tscn" id="6_pqej3"]
+[ext_resource type="PackedScene" uid="uid://pe3wlpejme7t" path="res://ui/red_dot.tscn" id="7_esweh"]
+[ext_resource type="PackedScene" uid="uid://dgsburjl1sgwp" path="res://ui/wasted_screen.tscn" id="8_r1hfz"]
+[ext_resource type="PackedScene" uid="uid://cn1l5ejag5go0" path="res://ui/damage_vignette.tscn" id="9_lo4wn"]
+[ext_resource type="Script" uid="uid://b5mq62o4ujssx" path="res://characters/shake_camera.gd" id="10_s36w7"]
+
+[node name="Player" unique_id=992409115 instance=ExtResource("1_0nmbu")]
+script = ExtResource("2_pkh74")
+
+[node name="Camera2D" type="Camera2D" parent="." index="5" unique_id=134924672]
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = -330
+limit_right = 1170
+limit_bottom = 660
+script = ExtResource("10_s36w7")
+
+[node name="PauseMenu" parent="." index="6" unique_id=650017623 instance=ExtResource("3_zwvu6")]
+
+[node name="MoneyHud" parent="." index="7" unique_id=1268496602 instance=ExtResource("4_7tn7c")]
+
+[node name="InventoryHud" parent="." index="8" unique_id=315515326 instance=ExtResource("6_pqej3")]
+
+[node name="RedDot" parent="." index="9" unique_id=206006013 instance=ExtResource("7_esweh")]
+
+[node name="WastedScreen" parent="." index="10" unique_id=1408213544 instance=ExtResource("8_r1hfz")]
+
+[node name="DamageVignette" parent="." index="11" unique_id=991335746 instance=ExtResource("9_lo4wn")]
+
+[node name="ObjectiveArrow" parent="." index="12" unique_id=1082445745 instance=ExtResource("5_5sm8l")]

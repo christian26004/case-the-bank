@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://xr3oymwj64ms"]
+
+[ext_resource type="Script" uid="uid://b3n088k4ka0cl" path="res://ui/tutorial_hint.gd" id="1_ka3kj"]
+
+[node name="TutorialHint" type="CanvasLayer" unique_id=1658159897]
+process_mode = 3
+layer = 9
+visible = false
+script = ExtResource("1_ka3kj")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=804975986]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1726605771]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=71601196]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=2041487820]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1393945384]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Message" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1380649546]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=987981407]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Press Space to continue"
+horizontal_alignment = 1

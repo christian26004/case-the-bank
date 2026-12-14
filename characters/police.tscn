@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bcsg26j3qpgks"]
+
+[ext_resource type="PackedScene" uid="uid://datoeab3jw5vh" path="res://characters/character.tscn" id="1_rndkl"]
+[ext_resource type="Script" uid="uid://dcmq5nxwfa488" path="res://characters/police.gd" id="2_h3jj4"]
+
+[node name="Police" unique_id=905955810 instance=ExtResource("1_rndkl")]
+script = ExtResource("2_h3jj4")
+sees_hidden = false
+bush_find_range = 48.0
+drop_scene = null
+uniform_jacket = "Police"
+uniform_color = "White"
+uniform_hat = ""
+uniform_hat_color = ""

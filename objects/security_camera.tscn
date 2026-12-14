@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://de32i2suikg8g"]
+
+[ext_resource type="Script" uid="uid://c28fs6jqa1mo4" path="res://objects/security_camera.gd" id="1_ijnrl"]
+[ext_resource type="Texture2D" uid="uid://c2ocn6l37tsx2" path="res://assets/props/security_camera.png" id="2_tihib"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_duc5b"]
+radius = 7.0
+
+[node name="SecurityCamera" type="StaticBody2D" unique_id=2078942962]
+z_index = 2
+collision_mask = 0
+script = ExtResource("1_ijnrl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=507105941]
+texture = ExtResource("2_tihib")
+offset = Vector2(7, 0)
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1992522512]
+position = Vector2(5, 0)
+shape = SubResource("CircleShape2D_duc5b")

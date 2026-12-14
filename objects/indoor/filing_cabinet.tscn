@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b2eeb4kqx2ca2"]
+
+[ext_resource type="Texture2D" uid="uid://d0rxpj8sma2dd" path="res://assets/props/filing_cabinet.png" id="1_9c4rq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wl8l"]
+size = Vector2(26, 24)
+
+[node name="FilingCabinet" type="StaticBody2D" unique_id=1906773258]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239762451]
+texture = ExtResource("1_9c4rq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=502687228]
+shape = SubResource("RectangleShape2D_8wl8l")

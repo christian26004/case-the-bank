@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ckalwuw2gki8n"]
+
+[ext_resource type="Script" uid="uid://ych1cwlbpj6k" path="res://objects/restricted_zone.gd" id="1_vdg11"]
+
+[node name="RestrictedZone" type="Polygon2D" unique_id=1604472858]
+z_index = -1
+color = Color(1, 0.85, 0.3, 0.12)
+polygon = PackedVector2Array(-64, -48, 64, -48, 64, 48, -64, 48)
+script = ExtResource("1_vdg11")

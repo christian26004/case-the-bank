@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cdsvlbvgdr871"]
+
+[ext_resource type="PackedScene" uid="uid://bcsg26j3qpgks" path="res://characters/police.tscn" id="1_uv6g4"]
+
+[node name="Swat" unique_id=76419852 instance=ExtResource("1_uv6g4")]
+sees_hidden = true
+uniform_jacket = "Swat"
+uniform_hat = "Swat Helmet"
+uniform_hat_color = "Gray"
+max_health = 100

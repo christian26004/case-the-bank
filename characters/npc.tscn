@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c4i2ksxhidom1"]
+
+[ext_resource type="PackedScene" uid="uid://datoeab3jw5vh" path="res://characters/character.tscn" id="1_egqkt"]
+[ext_resource type="Script" uid="uid://dosufre5i2lrj" path="res://characters/npc.gd" id="2_lm16r"]
+
+[node name="NPC" unique_id=191517764 instance=ExtResource("1_egqkt")]
+script = ExtResource("2_lm16r")
+random_look = true
+cash_drop = 100

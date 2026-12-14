@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://chqg4aymiqd22"]
+
+[ext_resource type="Texture2D" uid="uid://dqsh5d3hu1oa4" path="res://assets/effects/blood_splat.png" id="1_1iks6"]
+
+[node name="BloodSplat" type="Sprite2D" unique_id=1730109536]
+texture = ExtResource("1_1iks6")
+hframes = 3

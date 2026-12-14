@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://birpk30fulxfq"]
+
+[ext_resource type="Texture2D" uid="uid://chu8hsj6cflbs" path="res://assets/vehicles/sedan.png" id="1_bf7gy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kw1e1"]
+size = Vector2(38, 96)
+
+[node name="CarSedan" type="StaticBody2D" unique_id=262185930]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1944725771]
+texture = ExtResource("1_bf7gy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=742080932]
+shape = SubResource("RectangleShape2D_kw1e1")

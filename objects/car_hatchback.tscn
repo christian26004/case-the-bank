@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://yl52t71lcfhe"]
+
+[ext_resource type="Texture2D" uid="uid://c0dpg3guqs04c" path="res://assets/vehicles/hatchback.png" id="1_aclco"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qunzw"]
+size = Vector2(36, 82)
+
+[node name="CarHatchback" type="StaticBody2D" unique_id=480263076]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1765957357]
+texture = ExtResource("1_aclco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1959519098]
+shape = SubResource("RectangleShape2D_qunzw")

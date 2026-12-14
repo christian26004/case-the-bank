@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dwx56ttk54ncb"]
+
+[ext_resource type="PackedScene" uid="uid://datoeab3jw5vh" path="res://characters/character.tscn" id="1_cnvst"]
+[ext_resource type="Script" uid="uid://dtydo81vkses7" path="res://characters/staff.gd" id="2_7bmke"]
+[ext_resource type="PackedScene" uid="uid://cgxbkbnvcg8i7" path="res://objects/keycard.tscn" id="3_sm695"]
+
+[node name="Teller" unique_id=630984858 instance=ExtResource("1_cnvst")]
+script = ExtResource("2_7bmke")
+drop_scene = ExtResource("3_sm695")
+uniform_jacket = "Employee"
+uniform_color = "Blue"
+uniform_hat = ""
+uniform_hat_color = ""
+cash_drop = 200
+
+[node name="Body" parent="." index="1" unique_id=1884584722]
+self_modulate = Color(0.4, 0.75, 0.4, 1)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dp4m224y52xts"]
+
+[ext_resource type="Script" uid="uid://dor2l14dbyfkq" path="res://objects/item_pickup.gd" id="1_6j2q9"]
+[ext_resource type="Texture2D" uid="uid://buup7otgb55qm" path="res://assets/weapons/shotgun.png" id="2_chpa9"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gw2n4"]
+
+[node name="Shotgun" type="Area2D" unique_id=831040793]
+script = ExtResource("1_6j2q9")
+item = "shotgun"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1649476586]
+texture = ExtResource("2_chpa9")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1493613580]
+shape = SubResource("CircleShape2D_gw2n4")

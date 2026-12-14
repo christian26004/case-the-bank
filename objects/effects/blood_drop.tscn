@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cb0ii6g8xbhvn"]
+
+[ext_resource type="Texture2D" uid="uid://ypgvwbxtnhdh" path="res://assets/effects/blood_drops.png" id="1_1041h"]
+
+[node name="BloodDrop" type="Sprite2D" unique_id=224215626]
+texture = ExtResource("1_1041h")
+hframes = 3

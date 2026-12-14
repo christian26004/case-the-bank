@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dgsburjl1sgwp"]
+
+[ext_resource type="Script" uid="uid://dlvo3m16raq0t" path="res://ui/wasted_screen.gd" id="1_076un"]
+[ext_resource type="Shader" uid="uid://cmb4q0rsbki50" path="res://ui/wasted.gdshader" id="2_owt05"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kder"]
+resource_local_to_scene = true
+shader = ExtResource("2_owt05")
+shader_parameter/strength = 0.0
+
+[node name="WastedScreen" type="CanvasLayer" unique_id=1925886971]
+layer = 8
+script = ExtResource("1_076un")
+
+[node name="Blur" type="ColorRect" parent="." unique_id=39240583]
+material = SubResource("ShaderMaterial_4kder")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleGroup" type="CanvasGroup" parent="." unique_id=1548203117]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Title" type="Label" parent="TitleGroup" unique_id=1085320898]
+theme_override_colors/font_color = Color(0.82, 0.12, 0.12, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 84
+text = "WASTED"
+horizontal_alignment = 1
+vertical_alignment = 1

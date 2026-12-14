@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c8u425xm2x5ja"]
+
+[ext_resource type="Script" uid="uid://dor2l14dbyfkq" path="res://objects/item_pickup.gd" id="1_w271q"]
+[ext_resource type="Texture2D" uid="uid://c87qidlyjeiq" path="res://assets/weapons/pistol.png" id="2_yh00j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ayoni"]
+
+[node name="Pistol" type="Area2D" unique_id=778865881]
+script = ExtResource("1_w271q")
+item = "pistol"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=155709432]
+texture = ExtResource("2_yh00j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2029998772]
+shape = SubResource("CircleShape2D_ayoni")

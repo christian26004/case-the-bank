@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://de1x8ve2fogwh"]
+
+[ext_resource type="PackedScene" uid="uid://datoeab3jw5vh" path="res://characters/character.tscn" id="1_v1hf5"]
+[ext_resource type="Script" uid="uid://c4eh07wm643if" path="res://characters/guard.gd" id="2_g3ztn"]
+[ext_resource type="PackedScene" uid="uid://cys42yuwxvdbr" path="res://objects/weapons/taser.tscn" id="3_axff8"]
+
+[node name="Guard" unique_id=1179448366 instance=ExtResource("1_v1hf5")]
+script = ExtResource("2_g3ztn")
+post_facing = Vector2(0, 1)
+drop_scene = ExtResource("3_axff8")
+uniform_jacket = "Security"
+uniform_color = "White"
+uniform_hat = ""
+uniform_hat_color = ""
+
+[node name="Body" parent="." index="1" unique_id=1884584722]
+self_modulate = Color(0.35, 0.5, 0.9, 1)

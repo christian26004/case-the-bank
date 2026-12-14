@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://qdo60uvchmme"]
+
+[ext_resource type="Texture2D" uid="uid://dm4oa8tu15aem" path="res://assets/props/water_cooler.png" id="1_1z0pn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i68d9"]
+size = Vector2(22, 22)
+
+[node name="WaterCooler" type="StaticBody2D" unique_id=548265551]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2087067759]
+texture = ExtResource("1_1z0pn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=344183411]
+shape = SubResource("RectangleShape2D_i68d9")

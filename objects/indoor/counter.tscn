@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://tacicflxchxu"]
+
+[ext_resource type="Texture2D" uid="uid://com8ymsythjei" path="res://assets/props/counter.png" id="1_dylm1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfpqm"]
+size = Vector2(90, 24)
+
+[node name="Counter" type="StaticBody2D" unique_id=1897858534]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=407683867]
+texture = ExtResource("1_dylm1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=265737063]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_lfpqm")

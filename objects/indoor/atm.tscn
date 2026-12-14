@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dmkt7sb0bg0ke"]
+
+[ext_resource type="Texture2D" uid="uid://crktj6kxadwyd" path="res://assets/props/atm.png" id="1_g8yek"]
+[ext_resource type="Script" uid="uid://bu518rcr5o7yj" path="res://objects/indoor/atm.gd" id="2_ermgr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tl1lm"]
+size = Vector2(26, 24)
+
+[node name="Atm" type="StaticBody2D" unique_id=396605083]
+script = ExtResource("2_ermgr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054710127]
+texture = ExtResource("1_g8yek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1226456464]
+shape = SubResource("RectangleShape2D_tl1lm")

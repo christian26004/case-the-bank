@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://mavbbvmbfxxq"]
+
+[sub_resource type="Gradient" id="Gradient_zo5kh"]
+colors = PackedColorArray(1, 1, 1, 1, 0.45, 0.8, 1, 0)
+
+[node name="StunSparks" type="CPUParticles2D" unique_id=721649266]
+z_index = 4
+amount = 10
+lifetime = 0.25
+emission_shape = 1
+emission_sphere_radius = 8.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 55.0
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_zo5kh")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c8c1kj3fwpp0o"]
+
+[ext_resource type="Script" uid="uid://dor2l14dbyfkq" path="res://objects/item_pickup.gd" id="1_snj6z"]
+[ext_resource type="Texture2D" uid="uid://dxlfbqyljeq52" path="res://assets/weapons/assault_rifle.png" id="2_g7cmg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xowpr"]
+
+[node name="AssaultRifle" type="Area2D" unique_id=1853233512]
+script = ExtResource("1_snj6z")
+item = "assault_rifle"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=182750467]
+texture = ExtResource("2_g7cmg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1792702320]
+shape = SubResource("CircleShape2D_xowpr")

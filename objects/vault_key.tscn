@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://vx7oy0li131q"]
+
+[ext_resource type="Script" uid="uid://dor2l14dbyfkq" path="res://objects/item_pickup.gd" id="1_rke4w"]
+[ext_resource type="Texture2D" uid="uid://cxsue8cgrwn3m" path="res://assets/items/vault_key.png" id="2_ytvzy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_peo7o"]
+
+[node name="VaultKey" type="Area2D" unique_id=1372077455]
+script = ExtResource("1_rke4w")
+item = "vault_key"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=241612482]
+texture = ExtResource("2_ytvzy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=868201232]
+shape = SubResource("CircleShape2D_peo7o")

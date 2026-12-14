@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bipkpkxa6wodb"]
+
+[ext_resource type="Texture2D" uid="uid://dp65lpkvwnxi3" path="res://assets/props/lock_box.png" id="1_md19p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3bh3"]
+size = Vector2(26, 24)
+
+[node name="LockBox" type="StaticBody2D" unique_id=628807032]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=556763460]
+texture = ExtResource("1_md19p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=442755503]
+shape = SubResource("RectangleShape2D_b3bh3")

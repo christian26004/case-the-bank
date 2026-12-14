@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bh3evej8dpdve"]
+
+[ext_resource type="Script" uid="uid://cdc24lbnhu7wc" path="res://objects/doors/vault_door.gd" id="1_0q6v3"]
+[ext_resource type="Texture2D" uid="uid://d2x2huweoosur" path="res://assets/doors/vault_vertical.png" id="2_70hd2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zaeac"]
+size = Vector2(36, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2bhy"]
+size = Vector2(10, 30)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8gobf"]
+polygon = PackedVector2Array(5, 15, -5, 15, -5, -15, 5, -15)
+
+[node name="VaultDoorVertical" type="Node2D" unique_id=1837814786]
+script = ExtResource("1_0q6v3")
+slide_direction = Vector2(0, 1)
+
+[node name="Trigger" type="Area2D" parent="." unique_id=468779831]
+
+[node name="TriggerZone" type="CollisionShape2D" parent="Trigger" unique_id=606264359]
+shape = SubResource("RectangleShape2D_zaeac")
+
+[node name="Door" type="StaticBody2D" parent="." unique_id=1452819041]
+
+[node name="VaultDoorVertical" type="Sprite2D" parent="Door" unique_id=436251079]
+texture = ExtResource("2_70hd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=255674500]
+shape = SubResource("RectangleShape2D_d2bhy")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Door" unique_id=1172016666]
+occluder = SubResource("OccluderPolygon2D_8gobf")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://chgscv511rh0q"]
+
+[ext_resource type="Texture2D" uid="uid://c6gbkmqef351q" path="res://assets/props/barrier.png" id="1_jnfrr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_em2ii"]
+size = Vector2(56, 10)
+
+[node name="Barrier" type="StaticBody2D" unique_id=214744503]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1963767339]
+texture = ExtResource("1_jnfrr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=653905980]
+shape = SubResource("RectangleShape2D_em2ii")

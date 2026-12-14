@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dw0fn6en1hg00"]
+
+[ext_resource type="Texture2D" uid="uid://bjbumeejtv305" path="res://assets/effects/gibs.png" id="1_n528u"]
+
+[node name="Gib" type="Sprite2D" unique_id=800918545]
+z_index = 3
+texture = ExtResource("1_n528u")
+hframes = 4

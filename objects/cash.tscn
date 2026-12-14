@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://drj4y0n2wblfy"]
+
+[ext_resource type="Script" uid="uid://bw408r36pa1ek" path="res://objects/cash.gd" id="1_ltlz7"]
+[ext_resource type="Texture2D" uid="uid://c27k4wgp6soxa" path="res://assets/items/cash.png" id="2_tc51u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dv6w0"]
+radius = 8.0
+
+[node name="Cash" type="Area2D" unique_id=1582676820]
+script = ExtResource("1_ltlz7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1649193069]
+texture = ExtResource("2_tc51u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2022228863]
+shape = SubResource("CircleShape2D_dv6w0")

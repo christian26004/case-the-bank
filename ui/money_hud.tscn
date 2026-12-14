@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dba7bofay7vsy"]
+
+[ext_resource type="Script" uid="uid://b06ps01137ow4" path="res://ui/money_hud.gd" id="1_7jhke"]
+
+[node name="MoneyHud" type="CanvasLayer" unique_id=1784415980]
+layer = 5
+script = ExtResource("1_7jhke")
+
+[node name="Label" type="Label" parent="." unique_id=651644064]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 316.0
+offset_bottom = 48.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24

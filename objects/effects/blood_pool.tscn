@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dvxusdlyeb5lh"]
+
+[ext_resource type="Texture2D" uid="uid://bi6vu15emhyxp" path="res://assets/effects/blood_pool.png" id="1_auqhw"]
+
+[node name="BloodPool" type="Sprite2D" unique_id=1601442894]
+texture = ExtResource("1_auqhw")
+hframes = 3

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c1naj15637q1b"]
+
+[ext_resource type="Texture2D" uid="uid://cnxlesg7ayij2" path="res://assets/props/plant.png" id="1_e0ag2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5f2z"]
+size = Vector2(14, 14)
+
+[node name="Plant" type="StaticBody2D" unique_id=1069485578]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1638301598]
+texture = ExtResource("1_e0ag2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=177892216]
+shape = SubResource("RectangleShape2D_a5f2z")

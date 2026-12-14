@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dap7oqqmvuree"]
+
+[ext_resource type="Script" uid="uid://c7aixmu2n2xd4" path="res://objects/police_spawn.gd" id="1_0jebc"]
+[ext_resource type="Texture2D" uid="uid://2eictho4ncam" path="res://assets/ui/police_spawn.png" id="2_s10ji"]
+
+[node name="PoliceSpawn" type="Marker2D" unique_id=1593793435]
+z_index = 20
+gizmo_extents = 16.0
+script = ExtResource("1_0jebc")
+
+[node name="Badge" type="Sprite2D" parent="." unique_id=190713270]
+texture = ExtResource("2_s10ji")

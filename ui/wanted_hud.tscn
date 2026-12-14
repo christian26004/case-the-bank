@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cj1hbq07fo1m4"]
+
+[ext_resource type="Script" uid="uid://ghvjynsbtk3" path="res://ui/wanted_hud.gd" id="1_lv3pq"]
+
+[node name="WantedHud" type="CanvasLayer" unique_id=785946744]
+layer = 5
+script = ExtResource("1_lv3pq")
+
+[node name="Stars" type="HBoxContainer" parent="." unique_id=1960641420]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_constants/separation = 3
+alignment = 2

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b7ucv3ytosuhf"]
+
+[ext_resource type="Texture2D" uid="uid://drjgdocodnekm" path="res://assets/environment/trees/maple.png" id="1_ba6il"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tv7g7"]
+radius = 33.0
+
+[node name="TreeMaple" type="StaticBody2D" unique_id=1856091842]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1933525805]
+z_index = 5
+texture = ExtResource("1_ba6il")
+
+[node name="CrownCollision" type="CollisionShape2D" parent="." unique_id=1150863062]
+position = Vector2(7.6293945e-06, 0)
+scale = Vector2(0.31999755, 0.31999755)
+shape = SubResource("CircleShape2D_tv7g7")

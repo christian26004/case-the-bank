@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://biq68fwevxvg8"]
+
+[ext_resource type="Texture2D" uid="uid://c5842gxq3phdj" path="res://assets/environment/bush.png" id="1_unpwq"]
+[ext_resource type="Script" uid="uid://co2eulauqd5h4" path="res://objects/bush.gd" id="2_vby3w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sg2dt"]
+radius = 11.0
+
+[node name="Bush" type="Area2D" unique_id=165755351]
+script = ExtResource("2_vby3w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=627411899]
+z_index = 5
+texture = ExtResource("1_unpwq")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=390556911]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_sg2dt")

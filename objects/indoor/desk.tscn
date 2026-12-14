@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://blu1b7focscu3"]
+
+[ext_resource type="Texture2D" uid="uid://c7q7h2iahb0pk" path="res://assets/props/desk.png" id="1_z4jbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enoz3"]
+size = Vector2(58, 24)
+
+[node name="Desk" type="StaticBody2D" unique_id=486226430]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=71953080]
+texture = ExtResource("1_z4jbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1037040964]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_enoz3")

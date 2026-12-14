@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://pe3wlpejme7t"]
+
+[ext_resource type="Script" uid="uid://c0dsrxce1gh0i" path="res://ui/red_dot.gd" id="1_i036l"]
+[ext_resource type="Texture2D" uid="uid://c4l501imjeplc" path="res://assets/ui/red_dot.png" id="2_ahh3s"]
+
+[node name="RedDot" type="CanvasLayer" unique_id=943918882]
+layer = 20
+visible = false
+script = ExtResource("1_i036l")
+
+[node name="Dot" type="Sprite2D" parent="." unique_id=210687195]
+scale = Vector2(2, 2)
+texture = ExtResource("2_ahh3s")

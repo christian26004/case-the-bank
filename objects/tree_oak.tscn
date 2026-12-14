@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://br0ak7e0c4h1w"]
+
+[ext_resource type="Texture2D" uid="uid://dnpksumqy6r8t" path="res://assets/environment/trees/oak.png" id="1_0hizu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ggd3u"]
+radius = 38.0
+
+[node name="TreeOak" type="StaticBody2D" unique_id=273802959]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1181956446]
+z_index = 5
+texture = ExtResource("1_0hizu")
+
+[node name="CrownCollision" type="CollisionShape2D" parent="." unique_id=42236659]
+position = Vector2(9.094947e-13, 0)
+scale = Vector2(0.39332, 0.39332)
+shape = SubResource("CircleShape2D_ggd3u")

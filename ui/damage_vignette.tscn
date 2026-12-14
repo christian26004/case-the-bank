@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cn1l5ejag5go0"]
+
+[ext_resource type="Script" uid="uid://kf4vojfpmx80" path="res://ui/damage_vignette.gd" id="1_3rk8g"]
+[ext_resource type="Shader" uid="uid://c5i8pp7kg0je8" path="res://ui/damage_vignette.gdshader" id="2_e2awb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8uyjf"]
+resource_local_to_scene = true
+shader = ExtResource("2_e2awb")
+shader_parameter/intensity = 0.0
+shader_parameter/tint = Color(0.7, 0, 0, 1)
+
+[node name="DamageVignette" type="CanvasLayer" unique_id=1908439127]
+layer = 4
+script = ExtResource("1_3rk8g")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1500546165]
+material = SubResource("ShaderMaterial_8uyjf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

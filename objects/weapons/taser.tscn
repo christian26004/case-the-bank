@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cys42yuwxvdbr"]
+
+[ext_resource type="Script" uid="uid://dor2l14dbyfkq" path="res://objects/item_pickup.gd" id="1_3tex2"]
+[ext_resource type="Texture2D" uid="uid://b6x2dtaywlhtb" path="res://assets/weapons/taser.png" id="2_7hdtt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w3uuu"]
+
+[node name="Taser" type="Area2D" unique_id=1689587715]
+script = ExtResource("1_3tex2")
+item = "taser"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=132783199]
+texture = ExtResource("2_7hdtt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1977828095]
+shape = SubResource("CircleShape2D_w3uuu")

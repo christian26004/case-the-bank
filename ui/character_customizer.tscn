@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dut2lv533867j"]
+
+[ext_resource type="Script" uid="uid://br2rvl6mydf3i" path="res://ui/character_customizer.gd" id="1_zvvgt"]
+[ext_resource type="Texture2D" path="res://assets/ui/station_wall.png" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/ui/station_floor.png" id="3_floor"]
+[ext_resource type="Texture2D" path="res://assets/ui/mugshot_chart.png" id="4_chart"]
+[ext_resource type="Script" path="res://ui/wall_clock.gd" id="5_clock"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.07, 0.07, 0.09, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[node name="CharacterCustomizer" type="Control" unique_id=1249771883]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_zvvgt")
+
+[node name="Wall" type="TextureRect" parent="."]
+modulate = Color(0.75, 0.75, 0.75, 1)
+texture_repeat = 2
+layout_mode = 0
+scale = Vector2(5, 5)
+mouse_filter = 2
+texture = ExtResource("2_wall")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Clock" type="Node2D" parent="Wall"]
+position = Vector2(109, 47)
+script = ExtResource("5_clock")
+
+[node name="Floor" type="TextureRect" parent="."]
+texture_repeat = 2
+layout_mode = 0
+scale = Vector2(5, 5)
+mouse_filter = 2
+texture = ExtResource("3_floor")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1898919499]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PreviewContainer" type="CenterContainer" parent="HBoxContainer" unique_id=2079638562]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Preview" type="Control" parent="HBoxContainer/PreviewContainer" unique_id=1466612040]
+custom_minimum_size = Vector2(500, 600)
+layout_mode = 2
+
+[node name="HeightChart" type="TextureRect" parent="HBoxContainer/PreviewContainer/Preview"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = -5.0
+offset_right = 136.0
+offset_bottom = 93.0
+scale = Vector2(5, 5)
+mouse_filter = 2
+texture = ExtResource("4_chart")
+
+[node name="OptionsContainer" type="CenterContainer" parent="HBoxContainer" unique_id=360671141]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="PanelContainer" parent="HBoxContainer/OptionsContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/OptionsContainer/Panel" unique_id=2039992163]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Title" type="Label" parent="HBoxContainer/OptionsContainer/Panel/VBoxContainer" unique_id=1525910420]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Character Customization"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="OptionsList" type="GridContainer" parent="HBoxContainer/OptionsContainer/Panel/VBoxContainer" unique_id=1534230974]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 12
+columns = 5
+
+[node name="RandomizeButton" type="Button" parent="HBoxContainer/OptionsContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Randomize"
+
+[node name="Buttons" type="HBoxContainer" parent="HBoxContainer/OptionsContainer/Panel/VBoxContainer" unique_id=1853645688]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="HBoxContainer/OptionsContainer/Panel/VBoxContainer/Buttons" unique_id=452244122]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+
+[node name="StartButton" type="Button" parent="HBoxContainer/OptionsContainer/Panel/VBoxContainer/Buttons" unique_id=773051848]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+text = "Start Casing"

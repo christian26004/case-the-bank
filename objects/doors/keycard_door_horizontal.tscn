@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://lkqtgfjlvpb5"]
+
+[ext_resource type="Script" uid="uid://8ccnh6uhbdk4" path="res://objects/doors/keycard_door.gd" id="1_8n9el"]
+[ext_resource type="Texture2D" uid="uid://5hahimv5jr5a" path="res://assets/doors/keycard_horizontal.png" id="2_g0pan"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5koa3"]
+size = Vector2(30, 49)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pq5ud"]
+size = Vector2(30, 27)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xs20p"]
+polygon = PackedVector2Array(15, 15, -15, 15, -15, -12, 15, -12)
+
+[node name="KeycardDoorHorizontal" type="Node2D" unique_id=304663702]
+script = ExtResource("1_8n9el")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1394443885]
+
+[node name="TriggerZone" type="CollisionShape2D" parent="Trigger" unique_id=2062903538]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_5koa3")
+
+[node name="Door" type="StaticBody2D" parent="." unique_id=1807929636]
+
+[node name="KeycardDoorHorizontal" type="Sprite2D" parent="Door" unique_id=581914951]
+texture = ExtResource("2_g0pan")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1659848316]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_pq5ud")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Door" unique_id=1738126037]
+occluder = SubResource("OccluderPolygon2D_xs20p")

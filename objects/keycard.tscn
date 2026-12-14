@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cgxbkbnvcg8i7"]
+
+[ext_resource type="Texture2D" uid="uid://cdccifsv8m1my" path="res://assets/items/keycard.png" id="1_ubvtt"]
+[ext_resource type="Script" uid="uid://dor2l14dbyfkq" path="res://objects/item_pickup.gd" id="2_v23kq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cox9u"]
+size = Vector2(8, 6)
+
+[node name="Keycard" type="Area2D" unique_id=2025545260]
+script = ExtResource("2_v23kq")
+item = "keycard"
+
+[node name="Keycard" type="Sprite2D" parent="." unique_id=638299428]
+texture = ExtResource("1_ubvtt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719522630]
+shape = SubResource("RectangleShape2D_cox9u")
