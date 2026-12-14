@@ -42,6 +42,7 @@ func _ready() -> void:
 	view_cone = ViewCone.new(self, SIGHT_RANGE)
 	search = Search.new(self)
 	AlertIcon.new(self, view_cone, search)
+	LevelNavigation.join_security(self)
 
 func _is_civilian() -> bool:
 	return false

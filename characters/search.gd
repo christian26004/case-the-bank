@@ -32,7 +32,7 @@ func is_looking_around() -> bool:
 # Steers the character's movement one frame of the search, round last_seen
 func update(last_seen: Vector2, delta: float) -> void:
 	var movement: Movement = character.movement
-	var map: RID = character.get_world_2d().navigation_map
+	var map: RID = movement.get_navigation_map()  # Security's reaches past keycard doors
 	if searching and last_seen != searching_from:
 		searching = false
 	if not searching:

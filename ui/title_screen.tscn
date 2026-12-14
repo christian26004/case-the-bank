@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://wsbo1cpoyb7b" path="res://ui/title_screen.gd" id="1_h66qk"]
 [ext_resource type="Texture2D" uid="uid://cqhc80ydfb0io" path="res://assets/items/money_bag.png" id="2_czroa"]
 [ext_resource type="Texture2D" uid="uid://c27k4wgp6soxa" path="res://assets/items/cash.png" id="3_2gg4h"]
-[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="4_logo"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu_bricks.png" id="5_bricks"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu_grass.png" id="6_grass"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu_grass_edge.png" id="7_grass_edge"]
+[ext_resource type="Texture2D" uid="uid://c3w0teyb5eqin" path="res://assets/ui/logo.png" id="4_logo"]
+[ext_resource type="Texture2D" uid="uid://bl8oilxpt2ppd" path="res://assets/ui/menu_bricks.png" id="5_bricks"]
+[ext_resource type="Texture2D" uid="uid://dhqrgabbtibg6" path="res://assets/ui/menu_grass.png" id="6_grass"]
+[ext_resource type="Texture2D" uid="uid://b0lmwt4sgkmje" path="res://assets/ui/menu_grass_edge.png" id="7_grass_edge"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cl6pv"]
 atlas = ExtResource("3_2gg4h")
@@ -26,7 +26,7 @@ grow_vertical = 2
 script = ExtResource("1_h66qk")
 cash_texture = SubResource("AtlasTexture_cl6pv")
 
-[node name="BrickWall" type="TextureRect" parent="."]
+[node name="BrickWall" type="TextureRect" parent="." unique_id=38847086]
 modulate = Color(0.6, 0.6, 0.6, 1)
 texture_repeat = 2
 layout_mode = 1
@@ -41,7 +41,7 @@ texture = ExtResource("5_bricks")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Grass" type="TextureRect" parent="."]
+[node name="Grass" type="TextureRect" parent="." unique_id=212918149]
 texture_repeat = 2
 layout_mode = 0
 scale = Vector2(5, 5)
@@ -50,7 +50,7 @@ texture = ExtResource("6_grass")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="GrassEdge" type="TextureRect" parent="."]
+[node name="GrassEdge" type="TextureRect" parent="." unique_id=138663877]
 texture_repeat = 2
 layout_mode = 0
 scale = Vector2(5, 5)
@@ -59,72 +59,67 @@ texture = ExtResource("7_grass_edge")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=845949532]
+[node name="LogoColumn" type="CenterContainer" parent="." unique_id=1718090870]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_left = 0.45
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.74
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="MenuColumn" type="CenterContainer" parent="HBoxContainer" unique_id=902248984]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MenuColumn" unique_id=2075632392]
-custom_minimum_size = Vector2(340, 0)
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="Title" type="TextureRect" parent="HBoxContainer/MenuColumn/VBoxContainer" unique_id=1718090872]
-custom_minimum_size = Vector2(335, 160)
+[node name="Title" type="TextureRect" parent="LogoColumn" unique_id=1718090872]
+custom_minimum_size = Vector2(536, 256)
 layout_mode = 2
 texture = ExtResource("4_logo")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Buttons" type="VBoxContainer" parent="HBoxContainer/MenuColumn/VBoxContainer" unique_id=1214248224]
+[node name="MenuColumn" type="CenterContainer" parent="." unique_id=902248984]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.45
+anchor_bottom = 0.74
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="MenuColumn" unique_id=1214248224]
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="StartButton" type="Button" parent="HBoxContainer/MenuColumn/VBoxContainer/Buttons" unique_id=424124164]
+[node name="StartButton" type="Button" parent="MenuColumn/Buttons" unique_id=424124164]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Start Game"
 
-[node name="TutorialButton" type="Button" parent="HBoxContainer/MenuColumn/VBoxContainer/Buttons" unique_id=1911472000]
+[node name="TutorialButton" type="Button" parent="MenuColumn/Buttons" unique_id=1911472000]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Tutorial"
 
-[node name="OptionsButton" type="Button" parent="HBoxContainer/MenuColumn/VBoxContainer/Buttons" unique_id=593804769]
+[node name="OptionsButton" type="Button" parent="MenuColumn/Buttons" unique_id=593804769]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="HBoxContainer/MenuColumn/VBoxContainer/Buttons" unique_id=390433104]
+[node name="QuitButton" type="Button" parent="MenuColumn/Buttons" unique_id=390433104]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
 
-[node name="PreviewColumn" type="CenterContainer" parent="HBoxContainer" unique_id=1215196852]
-layout_mode = 2
-size_flags_horizontal = 3
+[node name="Scene" type="Control" parent="." unique_id=640220420]
+anchors_preset = 0
+mouse_filter = 2
 
-[node name="Preview" type="Control" parent="HBoxContainer/PreviewColumn" unique_id=640220420]
-custom_minimum_size = Vector2(500, 600)
-layout_mode = 2
-
-[node name="MoneyBag" type="TextureButton" parent="HBoxContainer/PreviewColumn/Preview" unique_id=410638032]
+[node name="MoneyBag" type="TextureButton" parent="Scene" unique_id=410638032]
 layout_mode = 0
-offset_left = -55.0
-offset_top = 315.0
-offset_right = -41.0
-offset_bottom = 329.0
-scale = Vector2(15, 15)
+offset_right = 14.0
+offset_bottom = 14.0
 action_mode = 0
 texture_normal = SubResource("AtlasTexture_xgrd3")

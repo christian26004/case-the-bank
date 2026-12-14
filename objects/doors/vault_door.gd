@@ -5,8 +5,9 @@ func _init() -> void:
 	open_sound = null
 	close_sound = null
 
+# Only the player, holding the vault key: not even security can open it
 func _holds_key(body: Node2D) -> bool:
-	return body.get("has_vault_key") == true
+	return body.is_in_group("player") and body.get("has_vault_key") == true
 
 # Too thick to shoot or punch through
 func _can_be_damaged() -> bool:

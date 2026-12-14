@@ -11,6 +11,13 @@ func _ready() -> void:
 	# Each slot gets its own style so one can be highlighted on its own
 	for slot in slots:
 		slot.add_theme_stylebox_override("panel", slot.get_theme_stylebox("panel").duplicate())
+	_show_keys()
+	Settings.changed.connect(_show_keys)
+
+# Each slot's key from the keybinds, which can be changed in the options
+func _show_keys() -> void:
+	for i in slots.size():
+		slots[i].get_node("Number").text = Settings.action_name(Player.SLOT_ACTIONS[i])
 
 func show_items(items: Array[Dictionary]) -> void:
 	for i in slots.size():

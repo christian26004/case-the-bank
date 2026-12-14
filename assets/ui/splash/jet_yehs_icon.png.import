@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1d7lvl1uyb66"
-path="res://.godot/imported/pixel-style.jpg-feacd8e1946bf056f11a8ea74c0ae355.ctex"
+uid="uid://dtytbbmm35qa6"
+path="res://.godot/imported/jet_yehs_icon.png-a62e2524267b79cc99f94527889db424.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://pixel-style.jpg"
-dest_files=["res://.godot/imported/pixel-style.jpg-feacd8e1946bf056f11a8ea74c0ae355.ctex"]
+source_file="res://assets/ui/splash/jet_yehs_icon.png"
+dest_files=["res://.godot/imported/jet_yehs_icon.png-a62e2524267b79cc99f94527889db424.ctex"]
 
 [params]
 

@@ -98,7 +98,6 @@ const ESCAPE_PENALTY := 100
 const EXIT_MARGIN := 40.0
 const ESCAPED_MARGIN := 12.0
 const EXIT_CLEARANCE := 40.0
-const NOTICE_RANGE := 24.0
 const FIGHT_CHANCE := 0.5
 const FIGHT_DURATION := 10.0  # Seconds a hurt character keeps fighting, restarted by each hit
 const FIGHT_COOLDOWN := 0.6  # Seconds between a fighter's punches
@@ -193,9 +192,9 @@ func _update_controls() -> void:
 			view_cone.spotted = sees_gun or sees_trespasser
 		if sees_gun:
 			_scared_by_gun(player)
+		elif sees_trespasser:
+			_spooked_by_trespasser(player)
 		else:
-			if sees_trespasser:
-				player.report_seen()
 			_walk_route()
 		return
 	if view_cone:
@@ -260,13 +259,12 @@ func _sees_gun(player: Variant) -> bool:
 func _sees_trespasser(player: Variant) -> bool:
 	return player.is_trespassing() and _sees_player(player)
 
+# Only inside their view cone, even right up close, so sneaking up behind someone
+# to take them down (see is_unaware_of) doesn't get the player reported first
 func _sees_player(player: Variant) -> bool:
 	if player.is_dead or not player.is_in_group("player") or player.is_hidden():
 		return false
-	var distance: float = global_position.distance_to(player.global_position)
-	if distance > view_cone.sight_range:
-		return false
-	if distance > NOTICE_RANGE and not view_cone.covers(player.global_position):
+	if not view_cone.covers(player.global_position):
 		return false
 	return _has_line_of_sight_to(player)
 
@@ -276,6 +274,12 @@ func _scared_by_gun(player: Variant) -> void:
 	reaction = Reaction.FLEE
 	panic()
 	player.raise_wanted(Wanted.SAW_GUN)
+	player.report_seen()
+
+# Fights or flees like they'd been hurt, and reports it: the law knows where the
+# player was, and gets the zone's stars
+func _spooked_by_trespasser(player: Variant) -> void:
+	panic()
 	player.report_seen()
 
 # Walls, shut doors and tall furniture block it; other people and low furniture don't
@@ -807,19 +811,25 @@ func _explode() -> void:
 func _become_corpse() -> void:
 	$CollisionShape2D.set_deferred("disabled", true)
 	Sound.play_at(self, global_position, BODY_FALL, -4.0)
-	_set_hands_visible(false)
 	if hurt_tween:
 		hurt_tween.kill()
+	lie_dead(PI / 2 if randf() < 0.5 else -PI / 2)
+	_slide_back.call_deferred()
+	remove_from_group("npc")
+
+# On its side (turned by turn) with its eyes shut and no hands showing, like a
+# body. Also how the title screen shows the player.
+func lie_dead(turn: float) -> void:
+	is_dead = true
+	_set_hands_visible(false)
 	modulate = CORPSE_COLOR
 	head.texture = CLOSED_EYES[_direction_key(current_facing_dir)]
-	rotation = PI / 2 if randf() < 0.5 else -PI / 2
-	_slide_back.call_deferred()
+	rotation = turn
 	# Flattened to floor level, so every living character (z 1 and up) draws over
 	# it.
 	z_index = 0
 	for part in find_children("*", "CanvasItem", true, false):
 		part.z_index = 0
-	remove_from_group("npc")
 
 # Knocked back along the killing blow, smearing blood behind it and stopping
 # short of anything solid, then the pool spreads out under where it lands

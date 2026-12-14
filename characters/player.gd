@@ -158,7 +158,7 @@ func _process(delta: float) -> void:
 	_update_held_sprite(held, inventory[selected_slot]["icon"] if held != "" else null)
 	_show_red_dot(Items.GUNS.has(held))
 	_update_ammo_hud(held)
-	damage_vignette.show_hidden(_bush_cover())
+	damage_vignette.show_hidden(is_hidden())
 	# A gun out, or fists up from punching: the view leans a little towards the aim
 	var fighting: bool = Items.GUNS.has(held) or (held == "" and hide_hands_timer > 0.0)
 	$Camera2D.look_toward(_get_vector_to_aim() if fighting else Vector2.ZERO)
@@ -311,17 +311,6 @@ func add_kill() -> void:
 # someone or punching a door or other property
 func is_acting_suspicious() -> bool:
 	return crime_timer > 0.0 or Items.GUNS.has(get_held_item())
-
-# How deep in a bush the player is, 0 to 1, for darkening the screen edges.
-# Nothing while they've just shot or punched, since they aren't hidden then.
-func _bush_cover() -> float:
-	if not is_hidden():
-		return 0.0
-	var deepest: float = 0.0
-	for bush in get_tree().get_nodes_in_group("bush"):
-		if bush.overlaps_body(self):
-			deepest = maxf(deepest, bush.cover(self))
-	return deepest
 
 # In a bush, where guards can't see them, unless they've just shot or punched
 # someone from it

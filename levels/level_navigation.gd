@@ -15,19 +15,63 @@ const EXTRA_ABOVE_THINGS := 8.0
 const EXTRA_BELOW_THINGS := 7.0
 const STRETCH_STEP := 3.0  # Most pixels between the stacked copies that stretch each obstacle
 
+# Security (guards and police) have their own map, the same but with keycard
+# doors open, since they can go through those (see KeycardDoor). It's null
+# until the level's built.
+static var security_map: RID
+
 var region: NavigationRegion2D
+var security_region: RID
 
 func _ready() -> void:
 	_build.call_deferred()
 
+func _exit_tree() -> void:
+	if security_region.is_valid():
+		NavigationServer2D.free_rid(security_region)
+	if security_map.is_valid():
+		NavigationServer2D.free_rid(security_map)
+	security_map = RID()
+
 # Bakes a navigation map of the level's floor and the out of bounds area round
-# it, with walls, furniture and locked doors cut out.
+# it, with walls, furniture and locked doors cut out, and security's copy
+# with the keycard doors left open
 func _build() -> void:
 	var level: Node = get_parent().get_parent()
 	var bounds: Rect2 = level_bounds(level)
 	if not bounds.has_area():
 		return
 	bounds = bounds.grow(OUT_OF_BOUNDS)
+	var doors: Array = level.find_children("*", "Node2D", true, false).filter(func(n: Node) -> bool: return n is Door)
+
+	region = NavigationRegion2D.new()
+	region.navigation_polygon = _bake(level, bounds, doors.filter(func(d: Door) -> bool: return not d is LockedDoor))
+	level.add_child(region)
+	region.global_transform = Transform2D.IDENTITY
+
+	var world_map: RID = level.get_viewport().world_2d.navigation_map
+	security_map = NavigationServer2D.map_create()
+	NavigationServer2D.map_set_cell_size(security_map, NavigationServer2D.map_get_cell_size(world_map))
+	NavigationServer2D.map_set_edge_connection_margin(security_map, NavigationServer2D.map_get_edge_connection_margin(world_map))
+	NavigationServer2D.map_set_merge_rasterizer_cell_scale(security_map, NavigationServer2D.map_get_merge_rasterizer_cell_scale(world_map))
+	NavigationServer2D.map_set_active(security_map, true)
+	security_region = NavigationServer2D.region_create()
+	NavigationServer2D.region_set_map(security_region, security_map)
+	NavigationServer2D.region_set_transform(security_region, Transform2D.IDENTITY)
+	NavigationServer2D.region_set_navigation_polygon(security_region,
+		_bake(level, bounds, doors.filter(func(d: Door) -> bool: return not d is LockedDoor or d is KeycardDoor)))
+	for member in get_tree().get_nodes_in_group("security"):
+		member.movement.set_navigation_map(security_map)
+
+# Guards and police: keycard doors open for them (see KeycardDoor), and they
+# find their way through on the security map once it's built
+static func join_security(character: GameCharacter) -> void:
+	character.add_to_group("security")
+	if security_map.is_valid():
+		character.movement.set_navigation_map(security_map)
+
+# A map of bounds with everything solid cut out, apart from open_doors
+func _bake(level: Node, bounds: Rect2, open_doors: Array) -> NavigationPolygon:
 	var polygon := NavigationPolygon.new()
 	polygon.agent_radius = AGENT_RADIUS
 	polygon.parsed_geometry_type = NavigationPolygon.PARSED_GEOMETRY_STATIC_COLLIDERS
@@ -37,25 +81,17 @@ func _build() -> void:
 		bounds.end, Vector2(bounds.position.x, bounds.end.y),
 	]))
 
-	var open_doors: Array[StaticBody2D] = []
-	for door in level.find_children("*", "Node2D", true, false):
-		if door is Door and not door is LockedDoor:
-			open_doors.append(door.door)
 	var layers: Array[int] = []
-	for body in open_doors:
-		layers.append(body.collision_layer)
-		body.collision_layer = 0
+	for door in open_doors:
+		layers.append(door.door.collision_layer)
+		door.door.collision_layer = 0
 	var source := NavigationMeshSourceGeometryData2D.new()
 	NavigationServer2D.parse_source_geometry_data(polygon, source, level)
 	for i in open_doors.size():
-		open_doors[i].collision_layer = layers[i]
+		open_doors[i].door.collision_layer = layers[i]
 	_stretch_obstacles(source)
-
 	NavigationServer2D.bake_from_source_geometry_data(polygon, source)
-	region = NavigationRegion2D.new()
-	region.navigation_polygon = polygon
-	level.add_child(region)
-	region.global_transform = Transform2D.IDENTITY
+	return polygon
 
 # Stretches every obstacle up by EXTRA_ABOVE_THINGS and down by
 # EXTRA_BELOW_THINGS, by stacking shifted copies of it, which the bake merges

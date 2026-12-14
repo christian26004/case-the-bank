@@ -43,58 +43,61 @@ theme_override_font_sizes/font_size = 36
 text = "Options"
 horizontal_alignment = 1
 
+[node name="Tabs" type="HBoxContainer" parent="Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="GameTab" type="Button" parent="Margin/Layout/Tabs"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+toggle_mode = true
+text = "Game"
+
+[node name="AudioTab" type="Button" parent="Margin/Layout/Tabs"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+toggle_mode = true
+text = "Audio"
+
+[node name="KeybindsTab" type="Button" parent="Margin/Layout/Tabs"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+toggle_mode = true
+text = "Keybinds"
+
 [node name="Scroll" type="ScrollContainer" parent="Margin/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
 
 [node name="Center" type="CenterContainer" parent="Margin/Layout/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Options" type="VBoxContainer" parent="Margin/Layout/Scroll/Center"]
+[node name="Pages" type="VBoxContainer" parent="Margin/Layout/Scroll/Center"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 0)
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="GamePage" type="VBoxContainer" parent="Margin/Layout/Scroll/Center/Pages"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="GoreToggle" type="CheckButton" parent="Margin/Layout/Scroll/Center/Options"]
+[node name="AudioPage" type="VBoxContainer" parent="Margin/Layout/Scroll/Center/Pages"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Gore"
+theme_override_constants/separation = 16
 
-[node name="ConesToggle" type="CheckButton" parent="Margin/Layout/Scroll/Center/Options"]
+[node name="KeybindsPage" type="VBoxContainer" parent="Margin/Layout/Scroll/Center/Pages"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Show View Cones"
-
-[node name="MusicLabel" type="Label" parent="Margin/Layout/Scroll/Center/Options"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Music Volume"
-
-[node name="MusicSlider" type="HSlider" parent="Margin/Layout/Scroll/Center/Options"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-max_value = 1.0
-step = 0.05
-
-[node name="SfxLabel" type="Label" parent="Margin/Layout/Scroll/Center/Options"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Sound Effects Volume"
-
-[node name="SfxSlider" type="HSlider" parent="Margin/Layout/Scroll/Center/Options"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-max_value = 1.0
-step = 0.05
+theme_override_constants/separation = 10
 
 [node name="BackButton" type="Button" parent="Margin/Layout"]
 unique_name_in_owner = true
